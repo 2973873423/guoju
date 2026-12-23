@@ -16,6 +16,10 @@
 
 ![第 4 集解密导出](docs/decrypt.png)
 
+## 下载
+
+已构建的 Windows x64 便携包见 [Releases](https://github.com/2973873423/guoju/releases/latest)。
+
 ## 运行环境
 
 - Windows 10 / 11 x64
