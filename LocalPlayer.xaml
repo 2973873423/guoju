@@ -1,0 +1,53 @@
+<Window x:Class="Guoju.LocalPlayer" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="果剧  ·  本地剧库" Width="1000" Height="720" MinWidth="800" MinHeight="500" WindowStartupLocation="CenterOwner"
+ FontFamily="Microsoft YaHei UI" FontSize="14" Background="#111216" Foreground="White" PreviewKeyDown="Shortcut">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#30313A"/><Setter Property="Foreground" Value="White"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Margin" Value="5,0"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Background="{TemplateBinding Background}" Padding="18,9" CornerRadius="8"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".75"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel>
+  <DockPanel DockPanel.Dock="Right" Width="332" Background="#1B1C22">
+   <StackPanel DockPanel.Dock="Top" Margin="20,22,20,18">
+    <TextBlock FontSize="21" FontWeight="Bold">本地剧库</TextBlock>
+    <TextBlock x:Name="FolderName" Foreground="#B5B6BF" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,7,0,0"/>
+   </StackPanel>
+   <TextBlock DockPanel.Dock="Bottom" Foreground="#B5B6BF" Margin="20" LineHeight="25" TextWrapping="Wrap">空格 / K　播放或暂停　　← →　跳 5 秒<LineBreak/>PgUp / PgDn　切换文件　　Esc　返回</TextBlock>
+   <ListBox x:Name="Files" AutomationProperties.Name="本地 MP4" Background="Transparent" BorderThickness="0" Foreground="White" Margin="9,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="SelectFile">
+    <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem">
+     <Setter Property="Padding" Value="12,10"/><Setter Property="Cursor" Value="Hand"/>
+     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+      <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="8"><ContentPresenter/></Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#30313B"/></Trigger>
+       <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#502B35"/><Setter Property="Foreground" Value="#FFA0A6"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate></Setter.Value></Setter>
+    </Style></ListBox.ItemContainerStyle>
+    <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Name}" TextWrapping="Wrap" ToolTip="{Binding FullName}"/></DataTemplate></ListBox.ItemTemplate>
+   </ListBox>
+  </DockPanel>
+  <StackPanel DockPanel.Dock="Bottom" x:Name="Controls" IsEnabled="False" Margin="18,12,18,18">
+   <DockPanel Margin="0,0,0,12">
+    <TextBlock x:Name="Clock" DockPanel.Dock="Right" Margin="12,0,0,0" FontFamily="Consolas" VerticalAlignment="Center"/>
+    <Slider x:Name="Seek" Minimum="0" IsMoveToPointEnabled="True" ValueChanged="SeekTo" AutomationProperties.Name="播放位置"/>
+   </DockPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+    <Button Click="Previous">上一个</Button><Button Click="Toggle" x:Name="Pause" Background="#C93244">播放</Button>
+    <Button Click="Next">下一个</Button><Button Click="Restart">从头播放</Button>
+   </StackPanel>
+  </StackPanel>
+  <Grid Background="#09090B">
+   <MediaElement x:Name="Movie" LoadedBehavior="Manual" UnloadedBehavior="Close" Stretch="Uniform" MediaOpened="Ready" MediaEnded="Ended" MediaFailed="Failed" MouseLeftButtonDown="Toggle"/>
+   <TextBlock x:Name="Notice" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" TextWrapping="Wrap" Foreground="#CFD0DC" Text="目录内暂无 MP4，可返回主界面更改目录。"/>
+  </Grid>
+ </DockPanel>
+</Window>

@@ -1,0 +1,18 @@
+# 构建输出
+bin/
+obj/
+dist/
+*.user
+*.suo
+.vs/
+
+# 本地发布与下载内容
+桌面版/
+导出/
+.guoju/
+*.mp4
+
+# 本地外部工具
+ffmpeg.exe
+ffprobe.exe
+yt-dlp.exe

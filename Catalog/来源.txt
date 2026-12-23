@@ -1,0 +1,13 @@
+openhongguo-cli v0.4.1 · Windows amd64 · Apache-2.0
+https://github.com/beilunyang/openhongguo/releases/tag/v0.4.1
+果剧调用未修改的命令行工具查询推荐、搜索和分集目录。仅供学习参考，请遵循上游仓库的使用说明。
+https://github.com/beilunyang/openhongguo
+
+playback.exe 由果剧 Playback.go 构建，查询单集播放信息；对 cenc-aes-ctr 受保护分集用 sdk.ContentKey 解包内容密钥，由果剧调用 FFmpeg 本地解密。
+使用 MyHongguo f882c9a 固定的 openhongguo SDK，Apache-2.0 许可证见 LICENSE。
+https://github.com/margbug01/openhongguo/tree/cb2a78aaa519
+解密参数参照 openhongguo internal/media/media.go 的 -decryption_key 用法（Apache-2.0）。
+
+果剧 Merge.cs 参考并改写了 MyHongguo 的分组合并逻辑，接入 WPF 任务队列，增加取消、输出校验与重名保护。
+https://github.com/jayyyy128/MyHongguo/blob/f882c9a3a7006d1910e2c3362dafcf10adec2895/internal/app/merge.go
+Apache-2.0 许可证见 MyHongguo-LICENSE。
